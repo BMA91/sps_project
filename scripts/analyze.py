@@ -42,7 +42,7 @@ def rule_b(row):
     grade = row.get('GRADE')
     nodes = row.get('LYMPH_NODES_POSITIVE')
     try:
-        return float(grade) == 3 and float(nodes) >= 4
+        return float(grade) == 3 and float(nodes) >= 3
     except (TypeError, ValueError):
         return False
 
@@ -283,7 +283,7 @@ def main():
     rule_definitions = [
         ('Rule A', 'NPI > 5.4: Nottingham Prognostic Index above 5.4',
          rule_npi),
-        ('Rule B', 'Grade = 3 AND at least 4 positive lymph nodes', rule_b),
+        ('Rule B', 'Grade = 3 AND at least 3 positive lymph nodes', rule_b),
         ('Rule C', 'Age >= 60 AND tumor size >= 25 mm AND grade = 3 AND at least 1 positive lymph node',
          rule_c),
     ]

@@ -56,7 +56,7 @@ than the number of rows in the original dataset.
 
 Here, a **rule** is a simple question about a patient. It checks whether the
 patient has certain values. For example, the question
-`grade = 3 AND positive lymph nodes >= 4` is true for some patients and false
+`grade = 3 AND positive lymph nodes >= 3` is true for some patients and false
 for others. The program compares the patients for whom the answer is true with
 the patients for whom the answer is false.
 
@@ -86,7 +86,7 @@ The node stage is:
 #### Rule B — Grade and lymph nodes
 
 ```text
-grade = 3 AND positive lymph nodes >= 4
+grade = 3 AND positive lymph nodes >= 3
 ```
 
 #### Rule C — Age, size, grade and lymph nodes
@@ -98,8 +98,12 @@ AND grade = 3
 AND positive lymph nodes >= 1
 ```
 
-These rules were fixed before interpreting the results. They are not learned
-automatically from the data.
+Rules A and C were fixed before interpreting the results. After the cross-test,
+Rule B's lymph-node cutoff was revised from `>= 4` to `>= 3` because the former
+cutoff selected the same patients as Rule A in that dataset. Since this revision
+followed inspection of the results, the updated Rule B comparison is
+exploratory and should be validated on independent data. The rules are not
+learned automatically from the data.
 
 ### Step 4: Compare the rule groups
 
@@ -168,10 +172,10 @@ Read the columns like this:
 - A rule can have a large gap and still be **not eligible** if it matches too
   few patients.
 
-For the current run, 103 patients remain after cleaning: 72 died of the
-disease and 31 were living. Rule A and Rule B each match 13 patients and pass
-the current eligibility criteria; Rule C matches 7 patients and is therefore
-not eligible.
+In the cross-test run on 20 November 2026, 1,375 patients remained after
+cleaning: 601 died of the disease and 774 were living. These counts describe
+that execution only; use the generated report for the results of the latest
+run.
 
 These numbers can change if the data or the settings change. Always read the
 generated report for the results of the latest run.
@@ -197,8 +201,8 @@ Clone the project and enter its directory. Replace the URL with the URL of the
 GitHub repository:
 
 ```bash
-git clone https://github.com/BMA91/sps-project-.git
-cd YOUR_REPOSITORY
+git clone https://github.com/BMA91/sps_project.git
+cd sps_project
 ```
 
 Create the Python virtual environment and install the required packages:
@@ -235,15 +239,16 @@ Clone and install the project inside the Linux filesystem:
 
 ```bash
 cd ~
-git clone https://github.com/BMA91/sps-project-.git 
-cd ~/sps
+git clone https://github.com/BMA91/sps_project.git
+cd ~/sps_project
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Keep the project under `~/sps` (for example `/home/username/sps`) instead of
+Keep the project under `~/sps_project` (for example
+`/home/username/sps_project`) instead of
 `/mnt/c` or `/mnt/d`. This avoids permission problems with `chmod` and is
 usually faster for Linux scripts.
 
@@ -252,7 +257,7 @@ usually faster for Linux scripts.
 Run these commands from the project directory, in the Ubuntu or Linux terminal:
 
 ```bash
-cd ~/sps
+cd ~/sps_project
 . .venv/bin/activate
 bash run.sh -h
 bash run.sh -t
@@ -360,7 +365,6 @@ The `-t` option runs these tests automatically after the analysis.
 ```text
 .
 ├── README.md
-├── SOP.md
 ├── SOURCES.md
 ├── requirements.txt
 ├── run.sh
@@ -374,8 +378,7 @@ The `-t` option runs these tests automatically after the analysis.
 ├── results/
 ├── logs/
 ├── cron/
-├── docs/
-└── submission/
+└── docs/
 ```
 
 ## 10. Work split

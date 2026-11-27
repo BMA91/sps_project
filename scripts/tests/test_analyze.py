@@ -11,9 +11,9 @@ def test_rule_npi_threshold():
 
 
 def test_rule_b_threshold():
-    row = {'GRADE': 3, 'LYMPH_NODES_POSITIVE': 4}
+    row = {'GRADE': 3, 'LYMPH_NODES_POSITIVE': 3}
     assert rule_b(row) is True
-    row2 = {'GRADE': 3, 'LYMPH_NODES_POSITIVE': 3}
+    row2 = {'GRADE': 3, 'LYMPH_NODES_POSITIVE': 2}
     assert rule_b(row2) is False
 
 
